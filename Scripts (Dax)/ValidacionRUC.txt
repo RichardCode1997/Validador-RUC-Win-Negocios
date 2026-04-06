@@ -1,0 +1,26 @@
+EsClienteWinNegocios = 
+VAR RUC_Seleccionado = SELECTEDVALUE(ClientesWN[DNIRUC])
+
+-- Contamos cuántos servicios INSTALADOS tiene ese RUC específicamente
+VAR ServiciosActivos = 
+    CALCULATE(
+        COUNTROWS(ClientesWN),
+        ALL(ClientesWN), 
+        ClientesWN[DNIRUC] = RUC_Seleccionado,
+        ClientesWN[SITUACION] = INSTALADO
+    )
+
+RETURN
+IF(
+    NOT ISFILTERED(ClientesWN[DNIRUC]), 
+    Por favor, ingrese un RUC,
+    IF(
+        LEN(RUC_Seleccionado)  11, 
+        ⚠️ Error El RUC debe tener 11 dígitos,
+        IF(
+            ServiciosActivos  0,
+            ⛔ YA ES CLIENTE WIN NEGOCIOS,
+            ✅ PROSPECTO LIBRE  DISPONIBLE
+        )
+    )
+)
