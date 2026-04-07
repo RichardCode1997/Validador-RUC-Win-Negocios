@@ -40,7 +40,7 @@ Para prevenir errores en las consultas y asegurar que solo se procesen identific
 * `📁 Data`: Origen de datos (Excel) y muestras para pruebas.
 * `📁 Screenshots`: Capturas del dashboard en diferentes estados de validación.
 * `📁 Scripts`: Fórmulas DAX documentadas.
-* `📄 Proyecto_Win_Negocios.pbix`: Archivo fuente de Power BI.
+* `📄 Buscar Clientes WN.pbix`: Archivo fuente de Power BI.
 
 ---
 ## 🛡️ Ética Corporativa y Confidencialidad (Disclaimer)
